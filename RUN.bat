@@ -1,14 +1,14 @@
 @echo off
 setlocal EnableDelayedExpansion
-set "REQDIR=C:\Users\shely\OneDrive\Desktop\Work\Launcher LMP"
+
+rem REQDIR is now the folder where THIS bat file lives,
+rem so the launcher works for every user and every drive.
+set "REQDIR=%~dp0"
+if "%REQDIR:~-1%"=="\" set "REQDIR=%REQDIR:~0,-1%"
 set "CFGDIR=%REQDIR%\Cash LMP"
 set "APPS=%CFGDIR%\apps.cfg"
 set "COLORCFG=%CFGDIR%\color.cfg"
 set "KEYFILE=%REQDIR%\Key.bat"
-
-rem ================= LOCATION CHECK =================
-cd /d "%~dp0" 2>nul
-if /i not "%CD%"=="%REQDIR%" goto denied
 
 rem ================= KEY CHECK =================
 if not exist "%KEYFILE%" goto denied
@@ -403,7 +403,8 @@ echo  ===================================
 echo            ACCESS DENIED
 echo  ===================================
 echo.
-echo   The launcher and Key.bat must be in:
+echo   Key.bat with the word KEYMASTERVAILED
+echo   must be next to this launcher, in:
 echo.
 echo   %REQDIR%
 echo.
