@@ -403,7 +403,7 @@ echo  ===================================
 echo            ACCESS DENIED
 echo  ===================================
 echo.
-echo   Key.bat with the word KEYMASTERVAILED
+echo   you must go to have key.bat from README
 echo   must be next to this launcher, in:
 echo.
 echo   %REQDIR%
